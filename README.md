@@ -16,7 +16,7 @@
 
 > 16 years from the INSTAR Deutschland GmbH QA bench to the CTO chair. Last five: building CPU-constrained AI inference chains — YOLO → ANPR → VLM — on edge hardware and a 70+ node bare-metal cloud. Still the person to call when Home Assistant stops talking to the camera.
 
-**Currently** — fine-tuning CPU-loving SmolVLM for security-scene description and engineering agentic solutions - locally hosted models, MCP interfaces, testing harnesses and retrieval augmented generation. Running bare-metal, continously deployed orchestration with rock-solid monitoring and noise-free degradation notifications.
+**Currently** — Building agentic solutions for old problems, fine-tuning CPU-loving SmolVLM for security-scene description and engineering agentic solutions - locally hosted models, MCP interfaces, testing harnesses and retrieval augmented generation. Running bare-metal, continously deployed orchestration with rock-solid monitoring and noise-free degradation notifications.
 
 [![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)]()
 [![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)]()
@@ -74,9 +74,29 @@
 
 | Project | What it is | Stack |
 |:--|:--|:--|
+| 🤖 **INSTAR Onboarding Agent — Multimodal RAG** · [repo →](https://github.com/mpolinowski/instar-wiki-agent) | (1) the curated bilingual INSTAR wiki via Elasticsearch — returns an abstract and an URL: the agent reads the search score and only deep-dives into a full-page scrape when the abstract is not enough; (2) device configuration — read-only investigation first, then a change plan validated against a pydantic registry of CGI commands, an enforced human approval gate (LangGraph interrupt), one merged full-field write, and a read-back verification before anything is reported as "done";
+(3) the source code itself — two-stage RAG over the annotated production pipeline (LangChain language-aware chunking, local 0.6B embeddings, ChromaDB), where the agent pulls the full function from the source code when it needs the detail. | ![Python](https://img.shields.io/badge/-Python-3776AB?style=flat-square&logo=python&logoColor=white) ![MCP](https://img.shields.io/badge/-MCP_%2F_FastMCP-111111?style=flat-square) ![AI_Agents](https://img.shields.io/badge/-AI_Agents-FFD23F?style=flat-square&logoColor=white) |
 | 🤖 **Instar Camera — MCP Server** · [repo →](https://github.com/mpolinowski/instar-mqtt-mcp) | Turns 700+ raw MQTT camera topics into **six clean, capability-level tools** any LLM agent can call — set a setting, read observed state, await a change, check health, pull the latest image, list capabilities. Built on FastMCP with a reconnect state machine, observed / known-but-stale / unknown state-confidence tracking so the agent reports only what it *confirmed*, and credentials held in env vars — never in the prompt or logs. One open-standard integration makes the camera drivable by Claude, Codex, Hermes and the open-source harnesses. | ![Python](https://img.shields.io/badge/-Python-3776AB?style=flat-square&logo=python&logoColor=white) ![MQTT](https://img.shields.io/badge/-MQTTv5-6295E7?style=flat-square&logo=mqtt&logoColor=white) ![MCP](https://img.shields.io/badge/-MCP_%2F_FastMCP-111111?style=flat-square) ![AI_Agents](https://img.shields.io/badge/-AI_Agents-FFD23F?style=flat-square&logoColor=white) |
 | 🔍 **Instar Search Agent — Multimodal RAG** · [repo →](https://github.com/mpolinowski/instar-search-agent) | A **Specification-Driven Agentic Engineering** pipeline: a local corpus of 1,067 MDX articles (0–53 images each) normalized into a Hugging Face dataset, then embedded by a **frozen open-weight Nemotron VLM** into one 2,048-dim `.safetensors` index where text **and** image queries resolve against the same space. Two machine-checkable gate specs under `AGENTS.md` — named hard failures, `REPORT_*.json`, deterministic exit codes, byte-identical rebuilds — so "I use AI at work" becomes "here are the method, the code, and the proof it passes." | ![Python](https://img.shields.io/badge/-Python-3776AB?style=flat-square&logo=python&logoColor=white) ![ML](https://img.shields.io/badge/-Multimodal_RAG-FF9E00?style=flat-square&logo=huggingface&logoColor=white) ![Agentic](https://img.shields.io/badge/-Spec_Driven_Agentic-5E35B1?style=flat-square) |
-| 📷 **Instar Object Detector — CPU-only Desktop CV** · [repo →](https://github.com/mpolinowski/instar-object-detector) | A **Tauri + Rust + React** desktop app that scans video, extracts the motion-event frame, then runs **two ONNX YOLO models in parallel on CPU** (object detection + instance segmentation through the pure-Rust `tract-onnx` runtime), overlaying motion regions, boxes and masks. Statically-linked FFmpeg, no Python, no GPU, no web server — a self-contained edge-inference binary with `rayon` parallelism. Proves I can do the whole CV path in systems code, not just Python. | ![Rust](https://img.shields.io/badge/-Rust-000000?style=flat-square&logo=rust&logoColor=white) ![Tauri](https://img.shields.io/badge/-Tauri-F5A623?style=flat-square&logo=tauri&logoColor=white) ![React](https://img.shields.io/badge/-React-20232A?style=flat-square&logo=react&logoColor=61DAFB) ![ONNX](https://img.shields.io/badge/-ONNX-005FFF?style=flat-square&logo=onnx&logoColor=white) |
+| 📷 **INSTAR Computer Vision Agent — CPU-only Desktop CV** · [repo →](https://github.com/mpolinowski/instar-object-detector) | A **Tauri + Rust + React** desktop app that scans video, extracts the motion-event frame, then runs **two ONNX YOLO models in parallel on CPU** (object detection + instance segmentation through the pure-Rust `tract-onnx` runtime), overlaying motion regions, boxes and masks. Statically-linked FFmpeg, no Python, no GPU, no web server — a self-contained edge-inference binary with `rayon` parallelism. Proves I can do the whole CV path in systems code, not just Python. | ![Rust](https://img.shields.io/badge/-Rust-000000?style=flat-square&logo=rust&logoColor=white) ![Tauri](https://img.shields.io/badge/-Tauri-F5A623?style=flat-square&logo=tauri&logoColor=white) ![React](https://img.shields.io/badge/-React-20232A?style=flat-square&logo=react&logoColor=61DAFB) ![ONNX](https://img.shields.io/badge/-ONNX-005FFF?style=flat-square&logo=onnx&logoColor=white) |
+
+### Infrastructure Flow Charts
+
+#### INSTAR Computer Vision Pipeline
+
+![INSTAR Computer Vision Architecture](./object_recognition_architecture.webp)
+
+#### INSTAR Onboarding Agent
+
+![INSTAR Onboarding Agent Architecture](./instar_wiki_agent_architecture.webp)
+
+#### INSTAR Computer Vision Agent
+
+![INSTAR Computer Vision Agent](./instar_object_detector_architecture.webp)
+
+#### INSTAR Camera MCP Server
+
+![INSTAR Camera MCP Server](./instar_mqtt_mcp_architecture.webp)
 
 <div align="center">
 
