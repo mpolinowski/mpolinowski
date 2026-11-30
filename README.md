@@ -5,7 +5,7 @@
 **CTO INSTAR Deutschland (Waletech R&D) · DevOps / DevSecOps / MLOps · AI & Computer Vision**
 *Plasma physics by education, bare-metal fleets by trade.*
 
-![CyberOps](./devops.webp)
+![CyberOps](./assets/devops.webp)
 
 [![WhatsApp](https://img.shields.io/badge/WhatsApp-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](https://wa.me/85251747886)
 [![Telegram](https://img.shields.io/badge/Telegram-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/mariposa666)
@@ -56,7 +56,7 @@
 
 <div align="center">
 
-![Stats](./stats.webp)
+![Stats](./assets/stats.webp)
 [![GitHub Profile Score](https://img.shields.io/badge/GitHub_Score-89%2F100-green?style=for-the-badge&logo=github)](https://gitalyze.dev?user=mpolinowski)
 ![GitHub User's stars](https://img.shields.io/github/stars/mpolinowski?style=for-the-badge)
 
@@ -84,19 +84,23 @@
 
 #### INSTAR Computer Vision Pipeline
 
-![INSTAR Computer Vision Architecture](./object_recognition_architecture.webp)
+![INSTAR Computer Vision Architecture](./assets/object_recognition_architecture.webp)
 
 #### INSTAR Onboarding Agent
 
-![INSTAR Onboarding Agent Architecture](./instar_wiki_agent_architecture.webp)
+![INSTAR Onboarding Agent Architecture](./assets/instar_wiki_agent_architecture.webp)
 
 #### INSTAR Computer Vision Agent
 
-![INSTAR Computer Vision Agent](./instar_object_detector_architecture.webp)
+![INSTAR Computer Vision Agent](./assets/instar_object_detector_architecture.webp)
 
 #### INSTAR Camera MCP Server
 
-![INSTAR Camera MCP Server](./instar_mqtt_mcp_architecture.webp)
+![INSTAR Camera MCP Server](./assets/instar_mqtt_mcp_architecture.webp)
+
+#### Instar Search Agent
+
+![Instar Search Agent](./assets/instar_search_agent_architecture.webp)
 
 <div align="center">
 
@@ -136,6 +140,6 @@
 > 
 > I think the coolest place to wake up tomorrow would be {addLocation}. I move around a lot. I don't believe in roots.
 
-![HK](./hk-cent.webp)
+![HK](./assets/hk-cent.webp)
 
 </div>
