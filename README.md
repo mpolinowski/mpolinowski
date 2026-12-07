@@ -98,13 +98,13 @@
   <table>
     <tr>
       <th>INSTAR Camera MCP Server</th>
-      <th>Instar Search Agent</th>
-      <th>INSTAR Computer Vision Agent</th>
+      <th>INSTAR Search Agent</th>
+      <th>Invoice RAG Chat Interface</th>
     </tr>
     <tr>
       <td><img src="./assets/instar_mqtt_mcp_architecture.webp" width="260" alt="tng"></td>
       <td><img src="./assets/instar_search_agent_architecture.webp" width="260" alt="bridge"></td>
-      <td><img src="./assets/instar_object_detector_architecture.webp" width="260" alt="display"></td>
+      <td><img src="./assets/rag_invoice_architecture.webp" width="260" alt="display"></td>
     </tr>
   </table>
 
